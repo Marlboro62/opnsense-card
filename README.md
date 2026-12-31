@@ -29,7 +29,6 @@
 # Carte OPNsense
 
 [![Release](https://img.shields.io/github/v/release/Marlboro62/opnsense-card)](https://github.com/Marlboro62/opnsense-card/releases)
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Licence](https://img.shields.io/github/license/Marlboro62/opnsense-card)](LICENSE)
 [![Home Assistant 2024.1+](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-41BDF5.svg)](https://www.home-assistant.io/)
@@ -67,7 +66,7 @@ Un clic sur un élément ouvre la fiche de l'entité dans Home Assistant.
 
 ## Deux façons d'obtenir les données
 
-| | Intégration OPNsense (HACS) | Package REST, sans intégration |
+| | Intégration OPNsense (Marketplace) | Package REST, sans intégration |
 | --- | --- | --- |
 | Installation | depuis l'interface de Home Assistant, sans YAML | un fichier YAML et deux lignes dans `secrets.yaml` |
 | Passerelles et interfaces | toutes, détectées | toutes, détectées |
@@ -75,18 +74,16 @@ Un clic sur un élément ouvre la fiche de l'entité dans Home Assistant.
 | Baux DHCP, alertes | oui | non |
 | Redémarrer, arrêter | oui (selon les privilèges) | en option (`rest_command`) |
 
-**Conseil** : l'intégration est la plus simple et la plus complète. Le package sert si vous ne voulez pas, ou ne pouvez pas, installer d'intégration HACS. N'utilisez pas les deux en même temps (les capteurs seraient en double).
+**Conseil** : l'intégration est la plus simple et la plus complète. Le package sert si vous ne voulez pas, ou ne pouvez pas, installer d'intégration du Marketplace. N'utilisez pas les deux en même temps (les capteurs seraient en double).
 
 > La carte n'appelle pas l'API d'OPNsense elle-même : le navigateur bloquerait ces appels (CORS, certificat auto-signé), et la clé d'API serait lisible par tous ceux qui ouvrent le tableau de bord. C'est toujours Home Assistant qui interroge OPNsense.
 
 ## Installation de la carte
 
-### Avec HACS (recommandé)
+### Avec le Marketplace (recommandé)
 
-1. Dans HACS, cherchez **Carte OPNsense** et installez-la.
+1. Dans le **Marketplace** de Home Assistant (appelé HACS avant la version 2026.11), cherchez **Carte OPNsense** et installez-la.
 2. Rechargez la page (Ctrl+F5).
-
-Si la carte n'apparaît pas encore dans la recherche de HACS, ajoutez le dépôt à la main : menu **⋮** → **Dépôts personnalisés**, adresse `https://github.com/Marlboro62/opnsense-card`, type **Tableau de bord** (Dashboard), puis cherchez **Carte OPNsense**.
 
 ### Manuellement
 
@@ -102,10 +99,10 @@ type: custom:opnsense-card
 
 La carte a un **éditeur visuel**, traduit lui aussi : il suit la langue choisie dans l'option `language`.
 
-## Avec l'intégration OPNsense (HACS)
+## Avec l'intégration OPNsense (Marketplace)
 
 1. Dans OPNsense, **Système → Accès → Utilisateurs** : créez un utilisateur pour Home Assistant et sa **clé d'API** (icône de clé). Les privilèges nécessaires sont décrits dans la [documentation de l'intégration](https://github.com/travisghansen/hass-opnsense#readme).
-2. Dans HACS, installez **OPNsense** ([travisghansen/hass-opnsense](https://github.com/travisghansen/hass-opnsense)), puis redémarrez Home Assistant.
+2. Dans le Marketplace, installez **OPNsense** ([travisghansen/hass-opnsense](https://github.com/travisghansen/hass-opnsense)), puis redémarrez Home Assistant.
 3. **Paramètres → Appareils et services → Ajouter une intégration → OPNsense** : adresse du pare-feu, clé et secret.
 
 La carte trouve seule le pare-feu ; avec plusieurs pare-feu, choisissez-le dans l'éditeur (`device`). Les débits des interfaces et l'état des passerelles sont activés par défaut dans l'intégration ; les compteurs (octets, paquets, erreurs) et les autres disques sont désactivés par défaut, la carte n'en a pas besoin.
@@ -206,14 +203,14 @@ AGPL-3.0 ([LICENSE](LICENSE)). Les versions publiées avant le 12/12/2026 resten
 
 ## Nom du projet et forks
 
-Ce dépôt est la seule source officielle de **Carte OPNsense** (releases, HACS, support),
+Ce dépôt est la seule source officielle de **Carte OPNsense** (releases, Marketplace, support),
 maintenu par [Marlboro62](https://github.com/Marlboro62).
 
 La licence AGPL-3.0 autorise à copier, modifier et redistribuer le code, à condition de rester sous AGPL-3.0, de publier le code source de la version modifiée (y compris pour un service accessible par le réseau) et de conserver les mentions de copyright. Si vous publiez une version modifiée :
 
 - gardez les mentions de copyright du fichier [`LICENSE`](https://github.com/Marlboro62/opnsense-card/blob/main/LICENSE) (© Marlboro62) ;
 - **donnez-lui un autre nom** et d'autres types de carte (`custom:opnsense-card` sont ceux de ce dépôt) :
-  Home Assistant ne peut pas charger deux cartes du même type, et personne ne doit confondre les deux versions dans HACS ;
+  Home Assistant ne peut pas charger deux cartes du même type, et personne ne doit confondre les deux versions dans le Marketplace ;
 - ne la présentez pas comme la version officielle et n'orientez pas vers ce dépôt les demandes
   de support qui concernent votre version.
 
